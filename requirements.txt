@@ -1,0 +1,23 @@
+# Core Web Framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.12
+
+# AI / ML
+transformers==4.46.3
+accelerate==1.2.1
+bitsandbytes==0.45.0
+torch==2.5.1
+torchvision==0.20.1
+torchaudio==2.5.1
+
+# Text Processing
+langchain-text-splitters==0.3.2
+
+# Utilities
+tqdm==4.67.1
+pydantic==2.10.1
+
+# Optional but recommended
+sentence-transformers==3.3.1
+requests==2.32.3

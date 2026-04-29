@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  llm-classifier:
+    build: .
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "agentstore.idoldemos.net:52.15.48.39"  # For host access if needed
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - hf_cache:/root/.cache/huggingface  # Persist models
+      - ./documents:/app/documents:ro      # Sample docs
+      - ./logs:/app/logs                   # If logs written
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s  # Model load time
+
+volumes:
+  hf_cache:
